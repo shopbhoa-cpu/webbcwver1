@@ -1,0 +1,113 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><title>Huyết Nguyệt</title>
+<style>
+:root{--bg:#f6f7fb;--panel:#fff;--line:#e6e8f0;--gold:#5b4bd6;--ink:#171a2b;--mute:#6f748a;--b:#d92d4a;--p:#2563d9;--t:#14925f;--shadow:0 1px 2px #171a2b0a,0 8px 24px #171a2b0d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);min-height:100vh;font:14px/1.55 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#ffffffee;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) max(16px,calc(50% - 424px)) 14px}
+main{max-width:880px;margin:auto;padding:24px 16px 48px}
+.brand{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+#st{font-size:12px;color:var(--mute);text-align:right}#st::before{content:"";display:inline-block;width:7px;height:7px;border-radius:9px;margin-right:7px;background:var(--t)}#st.off::before{background:var(--b)}
+h1{font-size:28px;letter-spacing:-.03em;line-height:1.2;margin-bottom:6px}h2{font-size:16px;margin-bottom:14px}.sub,.small{color:var(--mute)}.small{font-size:12.5px}
+input,textarea,button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.bar input{flex:1;min-width:180px}
+.grid{display:flex;flex-direction:column;gap:10px}
+.card{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:12px 18px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#b8b0f0;transform:translateX(3px)}
+.face{position:relative;display:grid;place-items:center;overflow:hidden;background:#eceefa;color:var(--gold);font-weight:700;font-size:28px}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.card .face{width:76px;height:76px;border-radius:14px}
+.name{font-weight:700;font-size:17px}.info{min-width:0}.pick{text-align:right;max-width:150px}
+.pick b{display:inline-block;padding:6px 14px;border-radius:99px;font-size:15px;background:#f1f2f8}.pick b.B{background:#fdecef}.pick b.P{background:#e8f0fd}.pick .small{display:block;margin-top:4px}
+.B{color:var(--b)}.P{color:var(--p)}.T{color:var(--t)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.dots i{width:11px;height:11px;border-radius:9px;background:currentColor}
+.back{display:inline-block;color:var(--gold);text-decoration:none;font-weight:600;margin-bottom:14px}
+.hero,section,details{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:250px 1fr;gap:24px}.hero .face{height:100%;min-height:330px;border-radius:16px;font-size:64px}
+.oracle{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.sigil{--c:var(--gold);position:relative;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:conic-gradient(var(--c) calc(var(--v)*1%),#eceef5 0)}
+.sigil::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}.sigil b{position:relative;font-size:38px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;flex:1;min-width:220px}dt{color:var(--mute)}dd{font-weight:600}
+.scroll{overflow-x:auto;padding-bottom:8px}
+.road{display:grid;grid-template-rows:repeat(6,24px);grid-auto-columns:24px;min-width:max-content;min-height:144px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px}
+.road i{position:relative;width:18px;height:18px;margin:3px;border-radius:50%;border:3px solid currentColor}.road i.tie::after{content:"";position:absolute;left:5px;top:-3px;width:2px;height:18px;background:var(--t);transform:rotate(45deg)}
+.runs{display:flex;align-items:flex-end;gap:4px;height:110px;min-width:max-content}.runs i{width:11px;background:currentColor;border-radius:5px 5px 0 0}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.seq b{width:28px;height:28px;border-radius:50%;background:currentColor;display:grid;place-items:center;font-size:11px}.seq span{color:#fff}
+.sk{height:102px;border-radius:18px;background:linear-gradient(100deg,#fff 30%,#eceefa 50%,#fff 70%) 0/300% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-300% 0}}
+.enter{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+details{margin-top:24px;color:var(--mute)}textarea{width:100%;height:100px;margin:10px 0}
+@media(max-width:600px){h1{font-size:23px}.card{grid-template-columns:60px 1fr auto;gap:10px;padding:10px}.card .face{width:60px;height:68px}.pick{max-width:100px}.pick b{padding:5px 10px}.dots i{width:8px;height:8px}.hero{grid-template-columns:1fr;gap:14px;padding:14px}.hero .face{height:340px;min-height:0}.oracle{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wl{max-height:360px;overflow-y:auto;margin-top:10px}
+.wl div{display:grid;grid-template-columns:1fr 1.2fr 1fr 64px;gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line)}
+.wl em{font-style:normal;font-weight:700;text-align:center;border-radius:99px;padding:2px 0}
+.wl .W em{background:#e3f5ec;color:var(--t)}.wl .L em{background:#fdecef;color:var(--b)}.wl .T em{background:#f1f2f8;color:var(--mute)}
+</style></head><body>
+<header><a class="brand" href="#/">Huyết Nguyệt</a><div id="st">Đang kết nối…</div></header>
+<main><div id="view"></div>
+</main>
+<script>
+'use strict';
+let list=null, score=null, sig='', q='', route=null, timer;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const vn=c=>c==='B'?'Cái':c==='P'?'Con':'Hòa';
+const pct=([d,n])=>n?`${d}/${n} (${(d/n*100).toFixed(1)}%)`:'chưa có';
+const status=(m,off)=>{$('#st').textContent=m;$('#st').className=off?'off':''};
+const face=t=>`<div class="face">${esc((t.dealer_name||'?')[0])}${t.image_dealer?`<img src="${esc(t.image_dealer)}" alt="Dealer ${esc(t.dealer_name)}" loading="lazy" onerror="this.remove()">`:''}</div>`;
+function bigRoad(s){
+  const used=new Set,cells=[];let col=-1,x=0,y=0,prev='',tie=false;
+  for(const c of s){
+    if(c==='T'){if(cells.length)cells[cells.length-1].tie=true;else tie=true;continue}
+    if(c!==prev){col++;while(used.has(col+',0'))col++;x=col;y=0}
+    else if(y<5&&!used.has(x+','+(y+1))&&cells[cells.length-1].x===x)y++;
+    else x++;
+    used.add(x+','+y);cells.push({c,x,y,tie});tie=false;prev=c;
+  }
+  return cells.map(o=>`<i class="${o.c}${o.tie?' tie':''}" style="grid-column:${o.x+1};grid-row:${o.y+1}" title="${vn(o.c)}"></i>`).join('');
+}
+function card(t){
+  const p=t.ai.pick;
+  return `<a class="card" href="#/ban/${encodeURIComponent(t.table_name)}">${face(t)}<div class="info">
+  <div><span class="name">Bàn ${esc(t.table_name)}</span> <span class="small">ván ${esc(t.round)}</span></div>
+  <div class="small">${esc(t.dealer_name)}</div>
+  <div class="dots">${[...(t.result||'').slice(-10)].map(c=>`<i class="${esc(c)}"></i>`).join('')}</div></div>
+  <div class="pick">${t.shuffle?'<span class="small">Đang xào bài</span>':p?`<b class="${p}">${vn(p)}</b>`:'<span class="small">Chờ ván đầu</span>'}</div></a>`;
+}
+function detail(t){
+  const s=(t.result||'').replace(/[^BPT]/g,''), p=t.ai.pick, r=t.ai.history, num=k=>r.filter(x=>x.res===k).length, name={W:'Thắng',L:'Thua',T:'Hòa'};
+  return `<a class="back" href="#/">‹ Tất cả bàn</a>
+  <div class="hero">${face(t)}<div><h1>Bàn ${esc(t.table_name)}</h1><div class="sub">Dealer ${esc(t.dealer_name)}, ván ${esc(t.round)}, cập nhật ${esc(t.time)}</div>
+  <div class="oracle"><div class="sigil" style="--v:100;--c:var(--${p==='B'?'b':p==='P'?'p':'gold'})"><b>${p?vn(p):'Chờ'}</b></div></div></div></div>
+  <section><h2>Cầu lớn</h2><div class="scroll" id="br"><div class="road">${bigRoad(s)}</div></div></section>
+  <section><h2>Thắng thua từng ván</h2><p class="small">Thắng ${num('W')}, thua ${num('L')}, hòa ${num('T')}. Chạy lại trên shoe hiện tại, ván mới nhất ở trên.</p>
+  <div class="wl">${[...r].reverse().map(x=>`<div class="${x.res}"><span>Ván ${x.round}</span><span>Gợi ý <b class="${x.pick}">${vn(x.pick)}</b></span><span>Ra <b class="${x.real}">${vn(x.real)}</b></span><em>${name[x.res]}</em></div>`).join('')||'<p class="small">Chưa đủ ván.</p>'}</div></section>`;
+}
+function grid(){const k=q.trim().toLowerCase();$('#grid').innerHTML=list.filter(t=>`${t.table_name} ${t.dealer_name}`.toLowerCase().includes(k)).map(card).join('')||'<p class="sub">Không tìm thấy bàn.</p>'}
+function render(){
+  const m=location.hash.match(/^#\/ban\/(.+)$/), v=$('#view');
+  route=m?decodeURIComponent(m[1]):null;
+  if(!list)v.innerHTML='<p class="sub">Đang tải…</p>';
+  else if(route){const t=list.find(x=>x.table_name===route);v.innerHTML=t?detail(t):'<p>Không có bàn này. <a class="back" href="#/">Về danh sách</a></p>';const br=$('#br');if(br)br.scrollLeft=br.scrollWidth}
+  else{
+    if(!$('#grid'))v.innerHTML='<h1>Chọn bàn</h1><p class="sub" id="sum"></p><div class="bar"><input id="q" placeholder="Tìm bàn hoặc dealer" aria-label="Tìm bàn"></div><div class="grid" id="grid"></div>';
+    $('#q').value=q;$('#q').oninput=e=>{q=e.target.value;grid()};
+    $('#sum').textContent=`${list.length} bàn. Đã chấm: hệ thống ${pct(score.toi)}, API ${pct(score.api)}, luôn Cái ${pct(score.banker)}.`;grid();
+  }
+}
+async function tick(){
+  clearTimeout(timer);
+  try{
+    const r=await fetch('/data',{signal:AbortSignal.timeout(8000),cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();list=d.tables;score=d.score;
+    status('Trực tiếp '+new Date().toLocaleTimeString('vi-VN'));
+    const n=JSON.stringify(list.map(t=>[t.table_name,t.result,t.round,t.shuffle,t.dealer_name]));
+    if(n!==sig){sig=n;render()}
+  }catch(e){status('Mất kết nối',true)}
+  clearTimeout(timer);timer=setTimeout(tick,3000);
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();tick();
+</script></body></html>
