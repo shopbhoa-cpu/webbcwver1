@@ -43,6 +43,11 @@ details{margin-top:24px;color:var(--mute)}textarea{width:100%;height:100px;margi
 .wl div{display:grid;grid-template-columns:1fr 1.2fr 1fr 64px;gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line)}
 .wl em{font-style:normal;font-weight:700;text-align:center;border-radius:99px;padding:2px 0}
 .wl .W em{background:#e3f5ec;color:var(--t)}.wl .L em{background:#fdecef;color:var(--b)}.wl .T em{background:#f1f2f8;color:var(--mute)}
+.rk{font-weight:800;color:var(--gold)}
+.rate{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:6px;font-weight:600}
+.rate>b{font-size:24px;letter-spacing:-.02em}
+.meter{height:6px;border-radius:9px;background:#eceef5;margin-top:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--t)}
 </style></head><body>
 <header><a class="brand" href="#/">Huyết Nguyệt</a><div id="st">Đang kết nối…</div></header>
 <main><div id="view"></div>
@@ -67,11 +72,19 @@ function bigRoad(s){
   }
   return cells.map(o=>`<i class="${o.c}${o.tie?' tie':''}" style="grid-column:${o.x+1};grid-row:${o.y+1}" title="${vn(o.c)}"></i>`).join('');
 }
-function card(t){
-  const p=t.ai.pick;
+function stats(t){
+  const w=t.ai.history.filter(x=>x.res==='W').length, l=t.ai.history.filter(x=>x.res==='L').length;
+  return {w,l,n:w+l,v:w+l?w/(w+l)*100:0};
+}
+/* Bàn đủ 10 ván xếp trước, rồi đến tỷ lệ thắng, rồi số ván */
+const rank=(a,b)=>{const x=stats(a),y=stats(b);return (y.n>=10)-(x.n>=10)||y.v-x.v||y.n-x.n};
+function card(t,i){
+  const p=t.ai.pick, s=stats(t);
   return `<a class="card" href="#/ban/${encodeURIComponent(t.table_name)}">${face(t)}<div class="info">
-  <div><span class="name">Bàn ${esc(t.table_name)}</span> <span class="small">ván ${esc(t.round)}</span></div>
+  <div><span class="rk">#${i+1}</span> <span class="name">Bàn ${esc(t.table_name)}</span> <span class="small">ván ${esc(t.round)}</span></div>
   <div class="small">${esc(t.dealer_name)}</div>
+  <div class="rate"><b>${s.n?s.v.toFixed(1)+'%':'--'}</b><span class="T">Thắng ${s.w}</span><span class="B">Thua ${s.l}</span>${s.n<10?'<span class="small">ít ván</span>':''}</div>
+  <div class="meter"><i style="width:${s.v}%"></i></div>
   <div class="dots">${[...(t.result||'').slice(-10)].map(c=>`<i class="${esc(c)}"></i>`).join('')}</div></div>
   <div class="pick">${t.shuffle?'<span class="small">Đang xào bài</span>':p?`<b class="${p}">${vn(p)}</b>`:'<span class="small">Chờ ván đầu</span>'}</div></a>`;
 }
@@ -79,12 +92,13 @@ function detail(t){
   const s=(t.result||'').replace(/[^BPT]/g,''), p=t.ai.pick, r=t.ai.history, num=k=>r.filter(x=>x.res===k).length, name={W:'Thắng',L:'Thua',T:'Hòa'};
   return `<a class="back" href="#/">‹ Tất cả bàn</a>
   <div class="hero">${face(t)}<div><h1>Bàn ${esc(t.table_name)}</h1><div class="sub">Dealer ${esc(t.dealer_name)}, ván ${esc(t.round)}, cập nhật ${esc(t.time)}</div>
+  <div class="rate"><b>${stats(t).n?stats(t).v.toFixed(1)+'%':'--'}</b><span class="T">Thắng ${stats(t).w}</span><span class="B">Thua ${stats(t).l}</span></div>
   <div class="oracle"><div class="sigil" style="--v:100;--c:var(--${p==='B'?'b':p==='P'?'p':'gold'})"><b>${p?vn(p):'Chờ'}</b></div></div></div></div>
   <section><h2>Cầu lớn</h2><div class="scroll" id="br"><div class="road">${bigRoad(s)}</div></div></section>
   <section><h2>Thắng thua từng ván</h2><p class="small">Thắng ${num('W')}, thua ${num('L')}, hòa ${num('T')}. Chạy lại trên shoe hiện tại, ván mới nhất ở trên.</p>
   <div class="wl">${[...r].reverse().map(x=>`<div class="${x.res}"><span>Ván ${x.round}</span><span>Gợi ý <b class="${x.pick}">${vn(x.pick)}</b></span><span>Ra <b class="${x.real}">${vn(x.real)}</b></span><em>${name[x.res]}</em></div>`).join('')||'<p class="small">Chưa đủ ván.</p>'}</div></section>`;
 }
-function grid(){const k=q.trim().toLowerCase();$('#grid').innerHTML=list.filter(t=>`${t.table_name} ${t.dealer_name}`.toLowerCase().includes(k)).map(card).join('')||'<p class="sub">Không tìm thấy bàn.</p>'}
+function grid(){const k=q.trim().toLowerCase();$('#grid').innerHTML=list.filter(t=>`${t.table_name} ${t.dealer_name}`.toLowerCase().includes(k)).sort(rank).map(card).join('')||'<p class="sub">Không tìm thấy bàn.</p>'}
 function render(){
   const m=location.hash.match(/^#\/ban\/(.+)$/), v=$('#view');
   route=m?decodeURIComponent(m[1]):null;
